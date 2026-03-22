@@ -9,11 +9,11 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         channel_layer = get_channel_layer()
-        # PAR CELUI-CI (Notez le "de" dans deserializer) :
+
         consumer = KafkaConsumer(
             'weather_topic',
             bootstrap_servers=['kafka:9092'],
-            value_deserializer=lambda m: json.loads(m.decode('utf-8')), # <-- CORRIGÉ
+            value_deserializer=lambda m: json.loads(m.decode('utf-8')),
             api_version=(3, 7, 0)
         )
 

@@ -42,4 +42,4 @@ while True:
     else:
         print("❌ Impossible de récupérer les données.")
 
-    time.sleep(30) # On peut rafraîchir plus souvent avec Open-Meteo
+    time.sleep(30) # temps de rafraichissement

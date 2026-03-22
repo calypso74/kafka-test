@@ -8,6 +8,16 @@ class WeatherConsumer(AsyncWebsocketConsumer):
         await self.accept()
         self.kafka_task = asyncio.create_task(self.consume_kafka())
 
+    # LE NOM DOIT CORRESPONDRE AU "type" ENVOYÉ PAR LE SCRIPT KAFKA
+    async def weather_message(self, event):
+        data = event['message']
+        print(f"📡 Transmission au WebSocket: {data}")
+        await self.send(text_data=json.dumps({
+            'temp': data['temp'],
+            'time': data['time'],
+            'station': data['station']
+        }))
+
     async def consume_kafka(self):
         consumer = AIOKafkaConsumer(
             'weather_topic',

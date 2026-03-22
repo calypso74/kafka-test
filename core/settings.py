@@ -1,8 +1,14 @@
 import os
 from pathlib import Path
 
+# Cette ligne est obligatoire pour Django
+STATIC_URL = 'static/'
+
+
 # 1. Définition de la racine du projet (le dossier où se trouve manage.py)
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Optionnel mais recommandé pour éviter d'autres erreurs plus tard
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 TEMPLATES = [
     {
@@ -32,7 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 ]
-# C'est cette ligne qui manque probablement !
+
 ROOT_URLCONF = 'core.urls'
 # On dit à Django d'utiliser Daphne pour l'ASGI (WebSockets)
 ASGI_APPLICATION = 'core.asgi.application'
