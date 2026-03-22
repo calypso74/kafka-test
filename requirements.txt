@@ -1,0 +1,7 @@
+asgiref
+kafka-python
+django
+channels[daphne]
+aiokafka
+kafka-python-ng
+requests
